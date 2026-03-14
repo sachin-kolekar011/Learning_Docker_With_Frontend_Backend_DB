@@ -1,0 +1,321 @@
+<!-- <!DOCTYPE html>
+
+<html>
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <title>Learn HTML</title>
+</head>
+
+
+
+<body>
+
+    <h1> Add the form data here </h1>
+
+    <form id="dataform">
+
+        <label for="name"> Name: </label>
+        <input type="text" id="name">
+
+        <br>
+        <label for="number">Number :</label>
+        <input type="number" id="number">
+
+
+        <br>
+
+        <button type="submit"> Send us data </button>
+    </form>
+    <br> <br> <br>
+
+    <h1> View Data Section </h1>
+
+    <button onclick="viewData()"> Click Me</button>
+
+    <div id="userdata">
+        
+
+    </div>
+
+</body>
+
+
+
+<script>
+
+    const backendUrl = "http://localhost:5001";
+    
+    document.getElementById("dataform").addEventListener("submit", addData);
+
+
+
+    async function addData (e) {
+        e.preventDefault();
+
+        const name = document.getElementById("name").value;
+        const number = document.getElementById("number").value;
+
+        const newData = { name , number };
+
+        const response = await fetch(`${backendUrl}/addData`, {
+            method:"POST",
+            headers: {
+                "Content-Type":"application/json"
+            },
+                "body":JSON.stringify(newData)
+        });
+
+        const data = await response;
+
+        console.log("Response of adding Data ", data);
+
+        viewData()
+
+        
+    }
+
+    async function viewData ()  {
+        const displayArea = document.getElementById("userdata");
+
+        const response = await fetch(`${backendUrl}/getData`)
+
+        console.log("Response from server to view data is", response);
+        const fetchData = await response.json();
+
+        
+
+        displayArea.innerHTML = "";
+
+        if(fetchData.length == 0)
+        {
+            displayArea.innerHTML = "<h3> No Data found </h3>";
+            return ;
+        }
+
+        const list = document.createElement("ul")
+        fetchData.forEach( item => {
+            const listItem = document.createElement("li");
+            listItem.textContent = `Your Name is ${item.name} and number is ${item.number}`;
+
+            list.appendChild(listItem);
+        })
+
+        displayArea.appendChild(list);
+    }
+
+    document.addEventListener('DOMContentLoaded', viewData);
+
+
+</script>
+
+
+
+</html> -->
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<title>Docker Fullstack Demo</title>
+
+<style>
+
+body{
+    font-family: Arial, Helvetica, sans-serif;
+    background:#f4f6f8;
+    margin:0;
+    padding:0;
+}
+
+header{
+    background:#1e293b;
+    color:white;
+    padding:20px;
+    text-align:center;
+}
+
+.container{
+    max-width:800px;
+    margin:auto;
+    padding:20px;
+}
+
+.card{
+    background:white;
+    padding:20px;
+    margin-bottom:20px;
+    border-radius:8px;
+    box-shadow:0 2px 6px rgba(0,0,0,0.1);
+}
+
+h2{
+    margin-top:0;
+}
+
+input{
+    width:100%;
+    padding:10px;
+    margin-top:5px;
+    margin-bottom:15px;
+    border-radius:4px;
+    border:1px solid #ccc;
+}
+
+button{
+    background:#2563eb;
+    color:white;
+    padding:10px 18px;
+    border:none;
+    border-radius:4px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#1d4ed8;
+}
+
+ul{
+    padding-left:20px;
+}
+
+footer{
+    text-align:center;
+    margin-top:40px;
+    padding:15px;
+    background:#e2e8f0;
+}
+
+</style>
+</head>
+
+
+<body>
+
+<header>
+<h1>Fullstack Docker Demo</h1>
+<p>Node.js + MongoDB + Docker</p>
+</header>
+
+
+<div class="container">
+
+<div class="card">
+
+<h2>Add User Data</h2>
+
+<form id="dataform">
+
+<label>Name</label>
+<input type="text" id="name" required>
+
+<label>Phone Number</label>
+<input type="number" id="number" required>
+
+<button type="submit">Submit Data</button>
+
+</form>
+
+</div>
+
+
+<div class="card">
+
+<h2>Stored Users</h2>
+
+<button onclick="viewData()">Load Data</button>
+
+<div id="userdata"></div>
+
+</div>
+
+</div>
+
+
+<footer>
+
+<p>For Learning : Project built and maintained by <strong>Sachin Kolekar</strong></p>
+
+<p>
+Source Code: 
+<a href="https://github.com/YOUR_GITHUB_REPO" target="_blank">
+GitHub Repository
+</a>
+</p>
+
+
+
+</footer>
+
+
+<script>
+
+const backendUrl = "http://localhost:5001";
+
+document.getElementById("dataform").addEventListener("submit", addData);
+
+async function addData(e){
+
+    e.preventDefault();
+
+    const name = document.getElementById("name").value;
+    const number = document.getElementById("number").value;
+
+    const newData = {name, number};
+
+    const response = await fetch(`${backendUrl}/addData`,{
+        method:"POST",
+        headers:{
+            "Content-Type":"application/json"
+        },
+        body:JSON.stringify(newData)
+    });
+
+    const data = await response.json();
+
+    console.log("Insert response:",data);
+
+    viewData();
+}
+
+
+async function viewData(){
+
+    const displayArea = document.getElementById("userdata");
+
+    const response = await fetch(`${backendUrl}/getData`);
+
+    const fetchData = await response.json();
+
+    displayArea.innerHTML="";
+
+    if(fetchData.length===0){
+        displayArea.innerHTML="<p>No data found</p>";
+        return;
+    }
+
+    const list=document.createElement("ul");
+
+    fetchData.forEach(item=>{
+
+        const listItem=document.createElement("li");
+
+        listItem.textContent=`Name: ${item.name} | Number: ${item.number}`;
+
+        list.appendChild(listItem);
+
+    });
+
+    displayArea.appendChild(list);
+}
+
+document.addEventListener("DOMContentLoaded",viewData);
+
+</script>
+
+</body>
+</html>
